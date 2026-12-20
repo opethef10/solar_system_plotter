@@ -1,20 +1,59 @@
+/* Themes: dark is the default, light is chosen with the switch in the header (data-theme) */
+
 :root {
     color-scheme: dark;
     --bg: #070a17;
     --panel: rgb(18 23 48 / 0.72);
     --panel-border: rgb(255 255 255 / 0.08);
+    --panel-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
     --field: rgb(255 255 255 / 0.05);
+    --field-hover: rgb(255 255 255 / 0.1);
     --field-border: rgb(255 255 255 / 0.12);
+    --field-border-hover: rgb(255 255 255 / 0.22);
     --text: #e8ebf7;
     --muted: #9aa3c3;
     --accent: #ffb547;
     --accent-strong: #ff8a3d;
+    --accent-text: #ffb547;
     --on-accent: #1d1306;
     --danger: #ff7a7a;
+    /* chart */
+    --halo: #0d1229;
+    --line: rgb(255 255 255 / 0.13);
+    --line-faint: rgb(255 255 255 / 0.06);
+    --line-strong: rgb(255 255 255 / 0.25);
+    --zod-a: rgb(140 160 255 / 0.07);
+    --zod-b: rgb(140 160 255 / 0.13);
+    --zod-text: #aab3d6;
+    --shadow-moon: rgb(4 6 16 / 0.82);
     --radius: 18px;
     --radius-sm: 11px;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     accent-color: var(--accent);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #eef1f8;
+    --panel: rgb(255 255 255 / 0.82);
+    --panel-border: rgb(20 30 70 / 0.08);
+    --panel-shadow: 0 16px 40px rgb(30 40 90 / 0.1);
+    --field: rgb(20 30 70 / 0.04);
+    --field-hover: rgb(20 30 70 / 0.08);
+    --field-border: rgb(20 30 70 / 0.14);
+    --field-border-hover: rgb(20 30 70 / 0.28);
+    --text: #1a2040;
+    --muted: #5a6386;
+    --accent-text: #b25a00;
+    --danger: #c62828;
+    --halo: #ffffff;
+    --line: rgb(20 30 70 / 0.16);
+    --line-faint: rgb(20 30 70 / 0.07);
+    --line-strong: rgb(20 30 70 / 0.3);
+    --zod-a: rgb(70 90 200 / 0.05);
+    --zod-b: rgb(70 90 200 / 0.11);
+    --zod-text: #4a5482;
+    --shadow-moon: rgb(20 24 40 / 0.75);
 }
 
 *,
@@ -50,8 +89,14 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+:root[data-theme="light"] body {
+    background-image:
+        radial-gradient(ellipse 80% 60% at 15% 0%, rgb(84 104 255 / 0.12), transparent 70%),
+        radial-gradient(ellipse 70% 60% at 100% 100%, rgb(255 138 61 / 0.12), transparent 70%);
+}
+
 a {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
 }
@@ -61,14 +106,9 @@ a {
     outline-offset: 2px;
 }
 
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+h2 {
+    margin: 0;
+    font-size: 1rem;
 }
 
 /* Header */
@@ -102,6 +142,21 @@ a {
     letter-spacing: -0.01em;
 }
 
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-btn .icon-sun,
+:root[data-theme="light"] .theme-btn .icon-moon {
+    display: none;
+}
+
+:root[data-theme="light"] .theme-btn .icon-sun {
+    display: block;
+}
+
 /* Layout */
 
 .layout {
@@ -109,17 +164,24 @@ a {
     margin: 0 auto;
     flex: 1;
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 310px minmax(0, 1fr);
     gap: 1.25rem;
     align-items: start;
     align-content: start;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
 }
 
 .panel {
     background: var(--panel);
     border: 1px solid var(--panel-border);
     border-radius: var(--radius);
-    box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+    box-shadow: var(--panel-shadow);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
@@ -141,7 +203,7 @@ a {
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.15rem;
 }
 
 fieldset {
@@ -169,19 +231,20 @@ fieldset {
     margin-bottom: 0.45rem;
 }
 
-.unit {
-    font-weight: 400;
-    opacity: 0.8;
-}
-
 .hint {
     margin: 0;
     font-size: 0.8rem;
     color: var(--muted);
 }
 
-input[type="date"],
-input[type="number"] {
+/* Keyboard shortcuts only matter with a keyboard and a mouse */
+@media (hover: none) {
+    .kbd-hint {
+        display: none;
+    }
+}
+
+input[type="date"] {
     width: 100%;
     min-width: 0;
     padding: 0.6rem 0.75rem;
@@ -194,13 +257,11 @@ input[type="number"] {
     transition: border-color 0.15s, background-color 0.15s;
 }
 
-input[type="date"]:hover,
-input[type="number"]:hover {
-    border-color: rgb(255 255 255 / 0.22);
+input[type="date"]:hover {
+    border-color: var(--field-border-hover);
 }
 
-input[type="date"]:focus-visible,
-input[type="number"]:focus-visible {
+input[type="date"]:focus-visible {
     outline: none;
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgb(255 181 71 / 0.2);
@@ -214,6 +275,34 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .date-row {
     display: flex;
     gap: 0.5rem;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.3rem;
+}
+
+.steps button {
+    padding: 0.4rem 0;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid var(--field-border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.steps button:nth-child(3) {
+    margin-right: 0.3rem;
+}
+
+.steps button:hover {
+    background: var(--field-hover);
+    border-color: var(--field-border-hover);
 }
 
 /* Segmented control (two radio buttons) */
@@ -239,8 +328,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.92rem;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--muted);
     border-radius: 999px;
@@ -290,7 +379,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     height: 28px;
     margin: 0;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.14);
+    background: var(--field-hover);
     border: 1px solid var(--field-border);
     cursor: pointer;
     transition: background-color 0.2s;
@@ -318,27 +407,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     translate: 18px 0;
 }
 
-.anim-options {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    margin-top: -0.4rem;
-}
-
-.anim-options:disabled {
-    display: none;
-}
-
-.anim-options .btn-primary {
-    margin-top: 0.4rem;
-}
-
-.field-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-}
-
 /* Buttons */
 
 .btn {
@@ -356,13 +424,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     transition: background-color 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
 }
 
-.btn:active {
+.btn:active,
+.icon-btn:active,
+.steps button:active {
     transform: translateY(1px);
 }
 
 .btn-primary {
-    padding: 0.8rem 1rem;
-    font-size: 1rem;
     color: var(--on-accent);
     background: linear-gradient(180deg, var(--accent), var(--accent-strong));
     box-shadow: 0 8px 22px rgb(255 138 61 / 0.3);
@@ -379,22 +447,63 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .btn-ghost:hover {
-    background: rgb(255 255 255 / 0.1);
-    border-color: rgb(255 255 255 / 0.22);
+    background: var(--field-hover);
+    border-color: var(--field-border-hover);
 }
 
-.btn-icon {
+.icon-btn {
     flex: none;
     display: grid;
     place-items: center;
     width: 40px;
     height: 40px;
     padding: 0;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid var(--field-border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.icon-btn:hover {
+    background: var(--field-hover);
+    border-color: var(--field-border-hover);
+}
+
+.icon-btn[aria-pressed="true"] {
+    color: var(--on-accent);
+    background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+    border-color: transparent;
+}
+
+.record-btn {
+    color: #ff5a5a;
+}
+
+.record-btn[aria-pressed="true"] {
+    color: #fff;
+    background: #e5383b;
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% { box-shadow: 0 0 0 6px rgb(229 56 59 / 0.25); }
+}
+
+.btn-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
     color: var(--on-accent);
     background: linear-gradient(180deg, var(--accent), var(--accent-strong));
     border: 0;
     border-radius: 50%;
     cursor: pointer;
+    box-shadow: 0 6px 16px rgb(255 138 61 / 0.3);
 }
 
 .btn-icon .icon-play,
@@ -416,6 +525,114 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     border-radius: var(--radius-sm);
 }
 
+/* Upcoming events */
+
+.events {
+    padding: 0.4rem 0.75rem;
+}
+
+.events summary {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.5rem;
+    padding: 0.7rem 0.5rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.events summary::-webkit-details-marker {
+    display: none;
+}
+
+.events summary::before {
+    content: "";
+    align-self: center;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.2rem;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    rotate: -45deg;
+    transition: rotate 0.2s;
+}
+
+.events[open] summary::before {
+    rotate: 45deg;
+}
+
+.events-heading {
+    font-weight: 700;
+}
+
+.events:not([open]) #events-range {
+    display: none;
+}
+
+.events[open] {
+    padding-bottom: 0.75rem;
+}
+
+.events-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 420px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.events-list > .hint {
+    padding: 0.5rem;
+}
+
+.event {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6rem;
+    align-items: center;
+    padding: 0.5rem;
+    font: inherit;
+    text-align: left;
+    color: var(--text);
+    background: none;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.event:hover {
+    background: var(--field-hover);
+}
+
+.event-dot {
+    grid-row: span 2;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.event-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.event time {
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.kind-opposition { background: #ff7650; }
+.kind-conjunction { background: #8c9bff; }
+.kind-elongation { background: #5fc4a8; }
+.kind-eclipse { background: #ffb547; box-shadow: 0 0 0 2px rgb(255 181 71 / 0.3); }
+.kind-moon { background: #c8c8d4; }
+.kind-season { background: #e98ad0; }
+
 /* Chart */
 
 .chart {
@@ -424,10 +641,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .chart-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.25rem 1rem;
+    gap: 0.4rem 1rem;
 }
 
 .chart-head h1 {
@@ -436,10 +653,22 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     font-weight: 700;
 }
 
-.chart-head time {
+.chart-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.chart-meta time {
+    margin-right: 0.35rem;
     font-size: 1.05rem;
     font-variant-numeric: tabular-nums;
-    color: var(--accent);
+    color: var(--accent-text);
+}
+
+.chart-meta .icon-btn {
+    width: 36px;
+    height: 36px;
 }
 
 #plot {
@@ -453,21 +682,21 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 #plot .orbit {
     fill: none;
-    stroke: rgb(255 255 255 / 0.13);
+    stroke: var(--line);
     stroke-dasharray: 2 5;
 }
 
 #plot .rim {
     fill: none;
-    stroke: rgb(255 255 255 / 0.25);
+    stroke: var(--line-strong);
 }
 
 #plot .spoke {
-    stroke: rgb(255 255 255 / 0.06);
+    stroke: var(--line-faint);
 }
 
 #plot .tick {
-    stroke: rgb(255 255 255 / 0.25);
+    stroke: var(--line-strong);
 }
 
 #plot .tick-label {
@@ -478,15 +707,81 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     font-variant-numeric: tabular-nums;
 }
 
+#plot .zod-a {
+    fill: var(--zod-a);
+}
+
+#plot .zod-b {
+    fill: var(--zod-b);
+}
+
+#plot .zod-edge {
+    stroke: var(--line-strong);
+}
+
+#plot .zod-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    fill: var(--zod-text);
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+#plot .body {
+    cursor: pointer;
+}
+
+#plot .body:focus {
+    outline: none;
+}
+
+#plot .hit {
+    fill: transparent;
+}
+
+#plot .selection {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0;
+}
+
+#plot .body.selected .selection,
+#plot .body:focus-visible .selection {
+    opacity: 1;
+}
+
+#plot .body:focus-visible:not(.selected) .selection {
+    stroke-dasharray: 3 3;
+}
+
+#plot .moon-shadow {
+    fill: var(--shadow-moon);
+}
+
 #plot .body-label {
     font-size: 12px;
     font-weight: 600;
-    fill: #e3e7f7;
+    fill: var(--text);
     dominant-baseline: central;
     paint-order: stroke;
-    stroke: var(--bg);
+    stroke: var(--halo);
     stroke-width: 3.5px;
     stroke-linejoin: round;
+    pointer-events: none;
+}
+
+#plot .body-label.retro {
+    fill: #ff9a6a;
+}
+
+:root[data-theme="light"] #plot .body-label.retro {
+    fill: #c2410c;
+}
+
+#plot .body-label.selected {
+    fill: var(--accent-text);
 }
 
 .chart-note {
@@ -499,18 +794,183 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .player {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.6rem;
     margin-top: 0.9rem;
-    padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+    padding: 0.45rem;
     background: var(--field);
     border: 1px solid var(--field-border);
     border-radius: 999px;
 }
 
-.player input[type="range"] {
+.speed {
     flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
     min-width: 0;
+}
+
+.speed-label {
+    margin-right: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.speed button {
+    min-width: 2.6rem;
+    height: 2.3rem;
+    padding: 0 0.5rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--field-border);
+    border-radius: 999px;
     cursor: pointer;
+}
+
+.speed button:hover {
+    background: var(--field-hover);
+}
+
+.speed button[aria-pressed="true"] {
+    color: var(--on-accent);
+    background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+    border-color: transparent;
+}
+
+/* Details of the selected body */
+
+.details {
+    margin-top: 0.9rem;
+    padding: 0.9rem 1rem 1rem;
+    background: var(--field);
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-sm);
+}
+
+.details-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.details-head h2 {
+    flex: 1;
+    font-size: 1.1rem;
+}
+
+.details-head .icon-btn {
+    width: 34px;
+    height: 34px;
+}
+
+.details-icon {
+    overflow: visible;
+}
+
+.details-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.6rem 1rem;
+    margin: 0.75rem 0 0;
+}
+
+.details-list dt {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.details-list dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Positions table */
+
+.table-details {
+    margin-top: 0.9rem;
+}
+
+.table-details summary {
+    width: fit-content;
+    padding: 0.4rem 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.table-details summary:hover {
+    color: var(--text);
+}
+
+.table-scroll {
+    margin-top: 0.4rem;
+    overflow-x: auto;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-sm);
+}
+
+#positions {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+#positions th,
+#positions td {
+    padding: 0.45rem 0.7rem;
+    text-align: right;
+    border-bottom: 1px solid var(--line-faint);
+}
+
+#positions thead th {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--field);
+}
+
+#positions tbody th,
+#positions thead th:first-child {
+    text-align: left;
+}
+
+#positions tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+/* Toast */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 10;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--text);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
+    opacity: 0;
+    translate: -50% 10px;
+    pointer-events: none;
+    transition: opacity 0.2s, translate 0.2s;
+}
+
+.toast.visible {
+    opacity: 1;
+    translate: -50% 0;
 }
 
 /* Footer */
@@ -551,7 +1011,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
         font-size: 0.85rem;
     }
 
-    .layout {
+    .top-actions .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .layout,
+    .sidebar {
         gap: 0.75rem;
     }
 
@@ -571,8 +1037,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
         font-size: 0.98rem;
     }
 
-    .chart-head time {
+    .chart-meta time {
         font-size: 0.92rem;
+    }
+
+    .chart-meta .icon-btn {
+        width: 32px;
+        height: 32px;
     }
 
     #plot {
@@ -581,10 +1052,22 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
     .chart-note {
         font-size: 0.72rem;
+        padding: 0 0.5rem;
+    }
+
+    .player,
+    .details,
+    .table-details {
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
     }
 
     .player {
-        margin: 0.6rem 0.5rem 0;
+        margin-top: 0.6rem;
+    }
+
+    .speed-label {
+        display: none;
     }
 
     .controls {
@@ -593,16 +1076,22 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     }
 
     .segmented label {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
     }
 
-    /* The chart's text scales with the SVG; keep it legible */
-    #plot .body-label {
-        font-size: 18px;
-        stroke-width: 5px;
-    }
-
-    #plot .tick-label {
-        font-size: 16px;
-    }
 }
+
+/* A small chart (chart.js sets .compact below 480px): its text scales down with it, so start larger */
+#plot.compact .body-label {
+    font-size: 18px;
+    stroke-width: 5px;
+}
+
+#plot.compact .tick-label {
+    font-size: 16px;
+}
+
+#plot.compact .zod-label {
+    font-size: 14px;   /* chart.js fits names to the ring with this size */
+}
+

@@ -1,10 +1,11 @@
 // Bump this on every deploy that changes a cached file: the fetch handler below is cache-first.
-const cacheName = "solar-v3";
+const cacheName = "solar-v4";
 const assetsToCache = [
   "/",
   "/styles.css",
   "/script.js",
   "/solar.js",
+  "/sky.js",
   "/chart.js",
   "/vendor/astronomy.browser.min.js",
   "/manifest.json",
@@ -40,9 +41,11 @@ self.addEventListener("activate", event => {
 // Fetch event
 self.addEventListener("fetch", event => {
   let lookup = event.request;
-  // The static host redirects /index.html to /, and a redirected response can't be served for a
-  // navigation, so answer /index.html (old start_url of installed apps) from the cached "/".
-  if (event.request.mode === "navigate" && new URL(event.request.url).pathname === "/index.html") {
+  // Answer the page from the cached "/" whatever its query (links carry the date and options,
+  // e.g. /?date=2027-02-19). Also for /index.html: the static host redirects it to /, and a
+  // redirected response can't be served for a navigation (it was the start_url of old installs).
+  const path = new URL(event.request.url).pathname;
+  if (event.request.mode === "navigate" && (path === "/" || path === "/index.html")) {
     lookup = "/";
   }
   event.respondWith(
