@@ -761,7 +761,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 #plot .body-label {
-    font-size: 12px;
+    font-size: 10.5px;
     font-weight: 600;
     fill: var(--text);
     dominant-baseline: central;
@@ -778,6 +778,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 :root[data-theme="light"] #plot .body-label.retro {
     fill: #c2410c;
+}
+
+#plot.no-labels .labels {
+    display: none;
 }
 
 #plot .body-label.selected {
@@ -1083,8 +1087,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* A small chart (chart.js sets .compact below 480px): its text scales down with it, so start larger */
 #plot.compact .body-label {
-    font-size: 18px;
-    stroke-width: 5px;
+    font-size: 14px;
+    stroke-width: 4px;
 }
 
 #plot.compact .tick-label {

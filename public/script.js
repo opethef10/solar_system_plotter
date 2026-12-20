@@ -20,6 +20,7 @@ const state = {
   geocentric: false,
   zoom: 'all',
   zodiac: true,
+  labels: true,
   speed: 5,
   reverse: false,
   selected: null,
@@ -104,6 +105,7 @@ function stateToQuery() {
   if (state.geocentric) p.set('view', 'geo');
   if (state.zoom === 'inner') p.set('zoom', 'inner');
   if (!state.zodiac) p.set('constellations', '0');
+  if (!state.labels) p.set('names', '0');
   if (state.speed !== 5) p.set('speed', String(state.speed));
   if (state.reverse) p.set('reverse', '1');
   if (state.selected) p.set('body', state.selected);
@@ -133,6 +135,7 @@ function readURL() {
   state.geocentric = p.get('view') === 'geo';
   state.zoom = p.get('zoom') === 'inner' ? 'inner' : 'all';
   state.zodiac = p.get('constellations') !== '0';
+  state.labels = p.get('names') !== '0';
   const speed = Number(p.get('speed'));
   state.speed = SPEEDS.includes(speed) ? speed : 5;
   state.reverse = p.get('reverse') === '1';
@@ -183,8 +186,10 @@ function updateViewText() {
     ? 'Geocentric: Earth at the centre, angles are right ascension.'
     : 'Heliocentric: Sun at the centre, angles are ecliptic longitude.';
   const note = $('chart-note');
-  note.textContent = geo ? '↺ marks a planet in retrograde motion.' : '';
-  note.hidden = !geo;
+  // ↺ is shown in the names, so the note goes with them
+  note.textContent = '↺ marks a planet in retrograde motion.';
+  note.hidden = !geo || !state.labels;
+  $('plot').classList.toggle('no-labels', !state.labels);
 }
 
 /** Moves to a date. history: 'push', 'replace' or 'none' (for the URL) */
@@ -632,6 +637,7 @@ function syncControls() {
   $(state.geocentric ? 'view-geo' : 'view-helio').checked = true;
   $(state.zoom === 'inner' ? 'zoom-inner' : 'zoom-all').checked = true;
   $('zodiac').checked = state.zodiac;
+  $('labels').checked = state.labels;
   document.querySelectorAll('[data-speed]').forEach(button => {
     button.setAttribute('aria-pressed', String(Number(button.dataset.speed) === state.speed));
   });
@@ -680,6 +686,12 @@ const onOption = (name, apply) => document.querySelectorAll(`input[name="${name}
 });
 onOption('view', v => { state.geocentric = v === 'geo'; });
 onOption('zoom', v => { state.zoom = v; });
+
+$('labels').addEventListener('change', e => {
+  state.labels = e.target.checked;
+  updateViewText();
+  updateURL();
+});
 
 $('zodiac').addEventListener('change', e => {
   state.zodiac = e.target.checked;
