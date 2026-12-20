@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1f2a5c"/><stop offset="1" stop-color="#060918"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffb547" stop-opacity=".55"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+<radialGradient id="sun" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff6d5"/><stop offset=".45" stop-color="#ffc145"/><stop offset="1" stop-color="#ff7b1c"/></radialGradient>
+<radialGradient id="earth" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#8fd3ff"/><stop offset=".6" stop-color="#2f7de1"/><stop offset="1" stop-color="#173c8a"/></radialGradient>
+<radialGradient id="mars" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".6" stop-color="#e0552d"/><stop offset="1" stop-color="#8a2a14"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="92" cy="110" r="3" fill="#fff" opacity=".7"/><circle cx="410" cy="92" r="2.5" fill="#fff" opacity=".7"/><circle cx="440" cy="380" r="3" fill="#fff" opacity=".7"/><circle cx="70" cy="400" r="2" fill="#fff" opacity=".7"/><circle cx="150" cy="450" r="2.5" fill="#fff" opacity=".7"/><circle cx="380" cy="470" r="2" fill="#fff" opacity=".7"/><circle cx="300" cy="60" r="2" fill="#fff" opacity=".7"/>
+<circle cx="256" cy="256" r="118" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5"/>
+<circle cx="256" cy="256" r="182" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="5" stroke-dasharray="14 12"/>
+<circle cx="256" cy="256" r="120" fill="url(#glow)"/>
+<circle cx="256" cy="256" r="62" fill="url(#sun)"/>
+<circle cx="346.4" cy="180.2" r="24" fill="url(#earth)"/>
+<circle cx="106.9" cy="360.4" r="19" fill="url(#mars)"/>
+</svg>

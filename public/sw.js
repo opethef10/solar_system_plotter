@@ -1,14 +1,21 @@
 // Bump this on every deploy that changes a cached file: the fetch handler below is cache-first.
-const cacheName = "solar-v2";
+const cacheName = "solar-v3";
 const assetsToCache = [
   "/",
   "/styles.css",
   "/script.js",
   "/solar.js",
+  "/chart.js",
   "/vendor/astronomy.browser.min.js",
   "/manifest.json",
+  "/favicon.ico",
+  "/icons/icon.svg",
+  "/icons/logo-saturn.png",
   "/icons/icon-192.png",
-  "/icons/icon-512.png"
+  "/icons/icon-512.png",
+  "/icons/icon-maskable-192.png",
+  "/icons/icon-maskable-512.png",
+  "/icons/apple-touch-icon.png"
 ];
 
 // Install event
