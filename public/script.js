@@ -22,7 +22,6 @@ const state = {
   zodiac: true,
   labels: true,
   speed: 5,
-  reverse: false,
   selected: null,
   frame: null,
   timer: null,
@@ -107,7 +106,6 @@ function stateToQuery() {
   if (!state.zodiac) p.set('constellations', '0');
   if (!state.labels) p.set('names', '0');
   if (state.speed !== 5) p.set('speed', String(state.speed));
-  if (state.reverse) p.set('reverse', '1');
   if (state.selected) p.set('body', state.selected);
   const query = p.toString();
   return query ? `?${query}` : '';
@@ -138,7 +136,6 @@ function readURL() {
   state.labels = p.get('names') !== '0';
   const speed = Number(p.get('speed'));
   state.speed = SPEEDS.includes(speed) ? speed : 5;
-  state.reverse = p.get('reverse') === '1';
   state.selected = BODY_NAMES.includes(p.get('body')) ? p.get('body') : null;
 }
 
@@ -229,8 +226,8 @@ function setPlayButton(playing) {
 }
 
 function tick() {
-  const next = state.time + (state.reverse ? -1 : 1) * state.speed * DAY_MS;
-  if (next < MIN_MS || next > MAX_MS) {
+  const next = state.time + state.speed * DAY_MS;
+  if (next > MAX_MS) {
     pause();
     return;
   }
@@ -259,12 +256,6 @@ function pause() {
 }
 
 playBtn.addEventListener('click', () => (state.timer ? pause() : play()));
-
-$('dirBtn').addEventListener('click', () => {
-  state.reverse = !state.reverse;
-  syncControls();
-  updateURL();
-});
 
 document.querySelectorAll('[data-speed]').forEach(button => {
   button.addEventListener('click', () => {
@@ -641,9 +632,6 @@ function syncControls() {
   document.querySelectorAll('[data-speed]').forEach(button => {
     button.setAttribute('aria-pressed', String(Number(button.dataset.speed) === state.speed));
   });
-  const dir = $('dirBtn');
-  dir.setAttribute('aria-pressed', String(state.reverse));
-  dir.title = state.reverse ? 'Playing backwards' : 'Play backwards';
   updateViewText();
 }
 
